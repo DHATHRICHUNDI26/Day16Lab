@@ -13,13 +13,8 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 # Existing project locations
-DAY13_PATH = Path(
-    r"C:\Users\CCKR\OneDrive\Documents\Day13\day13Miniproject"
-)
-
-DAY14_PATH = Path(
-    r"C:\Users\CCKR\OneDrive\Documents\Day14\Day14Lab"
-)
+DAY13_PATH = BASE_DIR.parent / "Day13Lab"
+DAY14_PATH = BASE_DIR.parent / "Day14Lab"
 
 if not DAY13_PATH.exists():
     raise FileNotFoundError(f"Day 13 folder not found: {DAY13_PATH}")

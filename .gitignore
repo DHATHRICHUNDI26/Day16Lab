@@ -4,7 +4,7 @@
 .env.*
 !.env.example
 
-# Python cache
+# Python cache and compiled files
 __pycache__/
 *.py[cod]
 *.pyo
@@ -14,14 +14,23 @@ __pycache__/
 venv/
 env/
 
+# ChromaDB and generated databases
+chroma_db/
+chroma_db_v2/
+**/chroma_db/
+**/chroma_db_v2/
+*.sqlite3
+
+# Testing and cache files
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # IDE settings
 .vscode/
 .idea/
-
-# Testing and coverage
-.pytest_cache/
-.coverage
-htmlcov/
 
 # Logs
 *.log

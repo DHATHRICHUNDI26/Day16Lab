@@ -4,16 +4,13 @@ import sys
 from pathlib import Path
 
 from langgraph.types import Command
-from mcp_client import run_mcp_client
+from mcp_client import BASE_DIR, run_mcp_client
 
 
-DAY14_PATH = (
-    Path(__file__).resolve().parents[2]
-    / "Day14"
-    / "Day14Lab"
-)
+DAY14_PATH = BASE_DIR.parent / "Day14Lab"
 
 sys.path.insert(0, str(DAY14_PATH))
+
 
 from agent.graph import build_graph
 

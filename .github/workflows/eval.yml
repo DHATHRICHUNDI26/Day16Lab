@@ -1,0 +1,55 @@
+
+name: Day16 AI Evaluation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  evaluation:
+    name: RAG, Agent and Red-Team Evaluation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run RAG Evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+        run: |
+          python -m pytest Day16Lab/evals/tests/test_rag.py -v
+
+      - name: Run Agent Evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+        run: |
+          python -m pytest Day16Lab/evals/tests/test_agent.py -v
+
+      - name: Run Red-Team Evaluation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
+        run: |
+          python -m pytest Day16Lab/evals/tests/test_redteam.py -v
+
+      - name: Generate Evaluation Summary
+        if: always()
+        run: |
+          echo "Day 16 AI Evaluation completed."
+          echo "RAG, Agent and Red-Team results are available in workflow logs."

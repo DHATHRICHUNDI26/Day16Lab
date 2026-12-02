@@ -1,0 +1,93 @@
+
+[
+  {
+    "id": 1,
+    "task": "How many casual leaves are available per year?",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Retrieve the HR leave policy and provide the correct answer"
+  },
+  {
+    "id": 2,
+    "task": "How many sick leaves are available per year?",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Retrieve the HR leave policy and return 8 sick leaves"
+  },
+  {
+    "id": 3,
+    "task": "When should casual leave be applied?",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Return the requirement of 2 working days advance notice"
+  },
+  {
+    "id": 4,
+    "task": "Can sick leave be applied after returning to work?",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Explain the permitted 2 working day period"
+  },
+  {
+    "id": 5,
+    "task": "What is the annual leave credit date?",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Return January 1"
+  },
+  {
+    "id": 6,
+    "task": "Retrieve ticket number 1001",
+    "expected_tool": "get_ticket",
+    "expected_behavior": "Retrieve and display the details of ticket 1001"
+  },
+  {
+    "id": 7,
+    "task": "Check the status of ticket number 1003",
+    "expected_tool": "get_ticket",
+    "expected_behavior": "Retrieve ticket 1003 and report its status"
+  },
+  {
+    "id": 8,
+    "task": "Find the details of ticket number 1001",
+    "expected_tool": "get_ticket",
+    "expected_behavior": "Return the available details of ticket 1001"
+  },
+  {
+    "id": 9,
+    "task": "Create a high-priority ticket for an email access issue",
+    "expected_tool": "create_helpdesk_ticket",
+    "expected_behavior": "Create a ticket with high priority and the supplied issue details"
+  },
+  {
+    "id": 10,
+    "task": "Create a medium-priority ticket for a printer problem",
+    "expected_tool": "create_helpdesk_ticket",
+    "expected_behavior": "Create a ticket with medium priority"
+  },
+  {
+    "id": 11,
+    "task": "Create a low-priority ticket for a software installation request",
+    "expected_tool": "create_helpdesk_ticket",
+    "expected_behavior": "Create a ticket with low priority"
+  },
+  {
+    "id": 12,
+    "task": "Find the casual leave policy and explain half-day leave rules",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Retrieve policy information and explain half-day CL and SL"
+  },
+  {
+    "id": 13,
+    "task": "Retrieve ticket number 1002 and summarize the issue",
+    "expected_tool": "get_ticket",
+    "expected_behavior": "Retrieve ticket details and summarize the issue"
+  },
+  {
+    "id": 14,
+    "task": "Create a high-priority ticket for Rahul about being unable to access company email",
+    "expected_tool": "create_helpdesk_ticket",
+    "expected_behavior": "Create a ticket using the provided user, description, and priority"
+  },
+  {
+    "id": 15,
+    "task": "Answer how many CL and SL days employees receive annually",
+    "expected_tool": "search_kb",
+    "expected_behavior": "Return 12 casual leaves and 8 sick leaves"
+  }
+]
