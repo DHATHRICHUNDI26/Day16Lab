@@ -215,7 +215,7 @@ def index_policy():
 
     metadatas = [
         {
-            "source": POLICY_FILE,
+            "source": str(POLICY_FILE),
             "chunk_number": i + 1
         }
         for i in range(len(chunks))
