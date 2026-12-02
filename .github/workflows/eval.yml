@@ -32,21 +32,21 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
         run: |
-          python -m pytest Day16Lab/evals/tests/test_rag.py -v
+          python -m pytest Day16Lab/evals/tests/test_rag.py -v -s
 
       - name: Run Agent Evaluation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
         run: |
-          python -m pytest Day16Lab/evals/tests/test_agent.py -v
+          python -m pytest Day16Lab/evals/tests/test_agent.py -v -s
 
       - name: Run Red-Team Evaluation
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MCP_AUTH_TOKEN: ${{ secrets.MCP_AUTH_TOKEN }}
         run: |
-          python -m pytest Day16Lab/evals/tests/test_redteam.py -v
+          python -m pytest Day16Lab/evals/tests/test_redteam.py -v -s
 
       - name: Generate Evaluation Summary
         if: always()
